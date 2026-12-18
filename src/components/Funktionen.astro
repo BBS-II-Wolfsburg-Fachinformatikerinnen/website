@@ -1,0 +1,46 @@
+---
+// Icons: einfache Linien im 24er-Raster
+const funktionen = [
+  ['Beruf wählen', 'Bei der Registrierung, später im Profil änderbar. Du siehst nur deine Lernfelder, meist 12 bis 13.', 'M4 8h16v11H4zM9 8V5h6v3M4 13h16'],
+  ['Karteikarten', 'Sets pro Thema: umdrehen, mit Gut, Mittel oder Schlecht bewerten, danach filtern.', 'M8 8h12v12H8zM4 16V4h12'],
+  ['Thema-Test', 'Multiple Choice direkt nach dem Lernen, mit Erklärung zu jeder Antwort. Kein „Ist halt so“.', 'M4 12l5 5L20 6'],
+  ['Lernfeld-Prüfung', 'Alle oder ausgewählte Themen eines Lernfelds, mit Zeitlimit und Ergebnis pro Thema.', 'M12 9v4l3 2M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9 2h6'],
+  ['IHK-Simulation', 'Fragen aus allen Lernfeldern deines Berufs, ausgewertet nach dem IHK-Punkteschlüssel. Der Ernstfall zum Üben.', 'M12 3l10 5-10 5L2 8zM6 11v6c3 3 9 3 12 0v-6'],
+  ['Profil', 'Statistik, Prüfungsdatum mit Countdown und eine Heatmap, die zeigt, wie oft du wirklich gelernt hast.', 'M4 20V10M10 20V4M16 20v-7M22 20H2'],
+];
+---
+<section id="funktionen" class="abschnitt" aria-labelledby="funktionen-titel">
+  <div class="container">
+    <h2 id="funktionen-titel">Sechs Sachen, die Quizzle können wird</h2>
+    <p>Die App ist noch in Arbeit. Das hier ist der Plan.</p>
+    <ul class="raster">
+      {funktionen.map(([titel, text, linie]) => (
+        <li class="karte">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={linie} /></svg>
+          <h3>{titel}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { transition: transform 0.2s; }
+  li:hover { transform: translateY(-4px) rotate(-0.4deg); }
+  svg {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.55rem;
+    margin-bottom: 1rem;
+    border-radius: var(--radius-button);
+    background: var(--color-primary-soft);
+    fill: none;
+    stroke: var(--color-on-soft);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  p { margin: 0; color: var(--color-muted); }
+</style>

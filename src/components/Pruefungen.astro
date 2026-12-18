@@ -1,0 +1,63 @@
+---
+// Richtwerte aus Kapitel 10 der Spezifikation
+const arten = [
+  { name: 'Thema-Test', umfang: 'ein Thema', fragen: '10', zeit: 'keins', feedback: 'nach jeder Frage' },
+  { name: 'Lernfeld-Prüfung', umfang: 'alle oder ausgewählte Themen eines Lernfelds', fragen: '20', zeit: '1 Minute pro Frage', feedback: 'am Ende' },
+  { name: 'IHK-Simulation', umfang: 'alle Lernfelder deines Berufs', fragen: '40, nach Lernfeld gewichtet', zeit: 'z. B. 90 Minuten', feedback: 'am Ende' },
+];
+const zeilen = [
+  ['Umfang', 'umfang'],
+  ['Fragen', 'fragen'],
+  ['Zeitlimit', 'zeit'],
+  ['Feedback', 'feedback'],
+] as const;
+const noten = [
+  ['92–100', 'sehr gut (1)', 'ja'],
+  ['81–91', 'gut (2)', 'ja'],
+  ['67–80', 'befriedigend (3)', 'ja'],
+  ['50–66', 'ausreichend (4)', 'ja'],
+  ['30–49', 'mangelhaft (5)', 'nein'],
+  ['0–29', 'ungenügend (6)', 'nein'],
+];
+---
+<section id="pruefungen" class="abschnitt" aria-labelledby="pruefungen-titel">
+  <div class="container">
+    <h2 id="pruefungen-titel">Drei Arten, ins Schwitzen zu kommen</h2>
+    <p>Geplante Richtwerte, die Lehrkräfte noch anpassen können. Lieber hier schwitzen als im Prüfungsraum.</p>
+    <ul class="raster">
+      {arten.map((art) => (
+        <li class="karte">
+          <h3>{art.name}</h3>
+          <dl>
+            {zeilen.map(([titel, feld]) => (
+              <div><dt>{titel}</dt><dd>{art[feld]}</dd></div>
+            ))}
+          </dl>
+        </li>
+      ))}
+    </ul>
+    <table class="karte">
+      <caption>IHK-Notenschlüssel: bestanden ab 50 Punkten</caption>
+      <thead>
+        <tr><th scope="col">Punkte</th><th scope="col">Note</th><th scope="col">Bestanden</th></tr>
+      </thead>
+      <tbody>
+        {noten.map(([punkte, note, bestanden]) => (
+          <tr><td>{punkte}</td><td>{note}</td><td>{bestanden}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  ul { list-style: none; margin: 0 0 2.5rem; padding: 0; }
+  dl { margin: 0; }
+  dl div { padding-block: 0.6rem; border-top: 1px solid var(--color-border); }
+  dt { font-size: 0.8rem; font-weight: 600; color: var(--color-muted); }
+  dd { margin: 0; }
+  table { width: 100%; max-width: 34rem; margin-inline: auto; border-collapse: separate; border-spacing: 0; padding: 0.75rem 1rem 1rem; font-size: 0.9rem; }
+  caption { margin-bottom: 0.75rem; font: 600 1.1rem var(--font-head); }
+  th, td { padding: 0.45rem 0.25rem; text-align: left; border-bottom: 1px solid var(--color-border); }
+  tbody tr:last-child td { border-bottom: 0; }
+</style>

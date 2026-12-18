@@ -1,0 +1,47 @@
+---
+const schritte = [
+  ['Registrieren und Beruf wählen', 'Einmal anmelden, Beruf antippen, fertig.'],
+  ['Lernfeld wählen', 'Zum Beispiel LF4. Mit Fortschrittsbalken, damit du nichts schönreden kannst.'],
+  ['Karteikarten lernen', 'Gut, Mittel oder Schlecht. Sei ehrlich, es sieht ja nur dein Handy.'],
+  ['Thema-Test', 'Kurz prüfen, ob es wirklich sitzt.'],
+  ['Prüfung simulieren', 'Lernfeld-Prüfung oder gleich die IHK-Simulation.'],
+  ['Fortschritt sehen', 'Statistik im Profil: was läuft und was noch wackelt.'],
+];
+---
+<section id="so-funktionierts" class="abschnitt" aria-labelledby="ablauf-titel">
+  <div class="container">
+    <h2 id="ablauf-titel">So funktioniert's</h2>
+    <p>Von „Wo fange ich an?“ bis „Kann ich“ in sechs Schritten.</p>
+    <ol class="raster">
+      {schritte.map(([titel, text]) => (
+        <li class="karte"><h3>{titel}</h3><p>{text}</p></li>
+      ))}
+    </ol>
+    <p class="schleife">↻ Und nach jedem Test führt dich die App zurück zu den Karten deiner schwächsten Themen.</p>
+  </div>
+</section>
+
+<style>
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: schritt; }
+  li { counter-increment: schritt; }
+  li::before {
+    content: counter(schritt);
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: 0.9rem;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font: 700 1.1rem var(--font-head);
+  }
+  li p { margin: 0; color: var(--color-muted); }
+  .schleife {
+    margin: 1.5rem 0 0;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-card);
+    background: var(--color-primary-soft);
+    font-weight: 600;
+  }
+</style>

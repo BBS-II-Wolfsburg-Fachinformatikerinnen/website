@@ -1,0 +1,24 @@
+---
+const punkte = [
+  ['12–13 Lernfelder, ein Kopf', 'Quizzle zeigt dir nur die Lernfelder deines Berufs, sortiert in Themen.'],
+  ['Zettelchaos deluxe', 'Jedes Thema ist ein Set aus Karteikarten und Multiple-Choice-Fragen. Alles an einem Ort, nichts unterm Bett.'],
+  ['„Kann ich das eigentlich?“', 'Du bewertest jede Karte und siehst im Profil, wo du stehst. Das Bauchgefühl hat Feierabend.'],
+];
+---
+<section class="abschnitt" aria-labelledby="problem-titel">
+  <div class="container">
+    <h2 id="problem-titel">Viel Stoff, wenig Überblick?</h2>
+    <p>Die Klausur ist nächste Woche und deine Notizen wohnen an fünf verschiedenen Orten. Kennen wir.</p>
+    <ul class="raster">
+      {punkte.map(([titel, text]) => (
+        <li><h3>{titel}</h3><p>{text}</p></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { border-left: 4px solid var(--color-primary); padding-left: 1.25rem; }
+  li p { margin: 0; color: var(--color-muted); }
+</style>
