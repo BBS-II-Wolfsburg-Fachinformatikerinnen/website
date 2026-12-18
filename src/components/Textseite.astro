@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+interface Props {
+  titel: string;
+}
+const { titel } = Astro.props;
+---
+<Layout titel={`${titel} – Quizzle`} beschreibung={`${titel} der Quizzle-Website.`}>
+  <article class="container abschnitt text">
+    <h1>{titel}</h1>
+    <slot />
+  </article>
+</Layout>
+
+<style>
+  .text { max-width: 48rem; min-height: 60vh; }
+</style>
