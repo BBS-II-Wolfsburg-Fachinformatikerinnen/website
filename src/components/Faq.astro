@@ -30,18 +30,13 @@ import { faq } from '../data/faq.ts';
 
 <style>
   .schmal { max-width: 48rem; }
-  details {
-    margin-bottom: 0.75rem;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-  }
+  details { border-bottom: 1px solid var(--color-border); }
+  details:first-of-type { border-top: 1px solid var(--color-border); }
   summary {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1rem 1.25rem;
-    border-radius: var(--radius-card);
+    padding: 1rem 0;
     font-weight: 600;
     cursor: pointer;
     list-style: none;
@@ -49,5 +44,5 @@ import { faq } from '../data/faq.ts';
   summary::-webkit-details-marker { display: none; }
   summary::after { content: '+'; color: var(--color-primary); font-size: 1.3rem; line-height: 1.2; }
   details[open] summary::after { content: '−'; }
-  p { margin: 0; padding: 0 1.25rem 1.1rem; color: var(--color-muted); }
+  p { margin: 0; padding: 0 0 1.1rem; color: var(--color-muted); }
 </style>

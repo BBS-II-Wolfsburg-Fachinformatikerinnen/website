@@ -1,15 +1,12 @@
 ---
-import HandyMockup from './HandyMockup.astro';
+import Beispielbogen from './Beispielbogen.astro';
 import { berufe } from '../data/berufe.ts';
 import { berufeText } from '../lib/berufe-text.ts';
 ---
 <section class="abschnitt hero" aria-labelledby="hero-titel">
   <div class="container spalten">
     <div>
-      <p class="badges">
-        <span class="badge">In Entwicklung</span>
-        <span class="badge">100 % kostenlos</span>
-      </p>
+      <p class="status">In Entwicklung · 100 % kostenlos</p>
       <h1 id="hero-titel">Die <span class="ganz">IHK-Prüfung</span> kommt. <em>Du bist vorbereitet.</em></h1>
       <p class="unterzeile">
         Quizzle ist die Lern-App für Azubis: Karteikarten, Tests und IHK-Simulation für deine Lernfelder.
@@ -21,14 +18,14 @@ import { berufeText } from '../lib/berufe-text.ts';
       </p>
       <p class="hinweis">Zum Start für {berufeText(berufe)}, weitere Berufe folgen.</p>
     </div>
-    <HandyMockup />
+    <Beispielbogen />
   </div>
 </section>
 
 <style>
   .hero { padding-top: clamp(2rem, 5vw, 4.5rem); overflow: hidden; }
   .spalten { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; align-items: center; }
-  .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .status { font-weight: 600; color: var(--color-primary); }
   em { display: block; font-style: normal; color: var(--color-primary); }
   .ganz { white-space: nowrap; }
   .unterzeile { font-size: 1.15rem; color: var(--color-muted); max-width: 32rem; }

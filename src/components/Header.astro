@@ -46,7 +46,7 @@ const links = [
     top: 0;
     z-index: 20;
     background: var(--color-bg);
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 3px double var(--color-ink);
   }
   .leiste { display: flex; align-items: center; gap: 0.75rem; min-height: 4rem; }
   .logo {
@@ -55,7 +55,7 @@ const links = [
     gap: 0.4rem;
     margin-right: auto;
     color: var(--color-ink);
-    font: 700 1.35rem var(--font-head);
+    font: 600 1.35rem var(--font-head);
     text-decoration: none;
   }
   .logo :global(rect) { fill: var(--color-primary); }
@@ -68,7 +68,6 @@ const links = [
     list-style: none;
     padding: 0.4rem 0.7rem;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-button);
     font-weight: 600;
     font-size: 0.85rem;
   }
@@ -80,7 +79,6 @@ const links = [
     padding: 0.5rem 1.25rem 1rem;
     background: var(--color-surface);
     border-bottom: 1px solid var(--color-border);
-    box-shadow: var(--shadow);
   }
   .menu nav a { padding-block: 0.7rem; }
   @media (max-width: 22rem) {

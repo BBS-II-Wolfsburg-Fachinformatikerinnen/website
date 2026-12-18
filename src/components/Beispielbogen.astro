@@ -1,93 +1,34 @@
-<div class="buehne" role="img" aria-label="So soll das Lernen aussehen: eine Karteikarte zum Schutzziel Integrität, darunter die Bewertungen Schlecht, Mittel und Gut">
-  <div class="deko eins"></div>
-  <div class="deko zwei"></div>
-  <div class="handy">
-    <div class="kopf"><span>✕ Schutzziele (CIA)</span><span>12 / 24</span></div>
-    <div class="balken"><span></span></div>
-    <div class="chips"><span class="an">Alle 24</span><span>Neu 6</span><span>Schlecht 3</span><span>Mittel 5</span><span>Gut 10</span></div>
-    <div class="flash">
-      <small>FRAGE</small>
-      <strong>Welches Schutzziel ist verletzt, wenn Daten unbemerkt verändert wurden?</strong>
-      <hr />
-      <small>ANTWORT</small>
-      <span>Integrität: Daten sind vollständig und unverändert.</span>
-    </div>
-    <p>Wie gut wusstest du es?</p>
+<div class="bogen" role="img" aria-label="So soll das Lernen aussehen: eine Karteikarte zur Probezeit in der Ausbildung, darunter die Bewertungen Schlecht, Mittel und Gut">
+  <div class="kopf"><span>Ausbildungsvertrag</span><span>12 / 24</span></div>
+  <div class="feld">
+    <small>Frage</small>
+    <strong>Wie lange darf die Probezeit in der Ausbildung dauern?</strong>
+  </div>
+  <div class="feld">
+    <small>Antwort</small>
+    <span>Mindestens einen und höchstens vier Monate.</span>
+  </div>
+  <div class="unten">
+    <span>Wie gut wusstest du es?</span>
     <div class="noten">
-      <span class="bad">✕<br />Schlecht</span>
-      <span class="mid">~<br />Mittel</span>
-      <span class="good">✓<br />Gut</span>
+      <span class="bad">✕ Schlecht</span>
+      <span class="mid">~ Mittel</span>
+      <span class="good">✓ Gut</span>
     </div>
   </div>
 </div>
 
 <style>
-  .buehne { position: relative; justify-self: center; width: min(100%, 19rem); }
-  .deko {
-    position: absolute;
-    width: 75%;
-    aspect-ratio: 3 / 4;
-    border-radius: var(--radius-card);
-    /* Linien wie auf einer Karteikarte */
-    background: var(--color-primary-soft) repeating-linear-gradient(transparent 0 23px, var(--color-border) 23px 24px);
-    border: 1px solid var(--color-border);
-  }
-  .eins { left: -12%; top: 8%; transform: rotate(-9deg); }
-  .zwei { right: -11%; bottom: 6%; transform: rotate(8deg); }
-  .handy {
-    position: relative;
-    display: grid;
-    gap: 0.7rem;
-    padding: 1.1rem 0.9rem 1.3rem;
-    background: var(--color-surface);
-    border: 8px solid #1a1530;
-    border-radius: 2.4rem;
-    box-shadow: var(--shadow);
-    font-size: 0.8rem;
-    line-height: 1.45;
-  }
-  .kopf { display: flex; justify-content: space-between; font-weight: 600; }
-  .balken { height: 6px; border-radius: 9px; background: var(--color-primary-soft); }
-  .balken span { display: block; width: 50%; height: 100%; border-radius: 9px; background: var(--color-primary); }
-  .chips { display: flex; justify-content: space-between; gap: 0.2rem; font-size: 0.65rem; white-space: nowrap; }
-  .chips span { padding: 0.1rem 0.3rem; border: 1px solid var(--color-border); border-radius: 99px; }
-  .chips .an { background: var(--color-primary-soft); color: var(--color-on-soft); border-color: transparent; }
-  .flash {
-    position: relative;
-    margin-top: 1.2rem;
-    background: var(--color-surface);
-    display: grid;
-    align-content: center;
-    gap: 0.5rem;
-    min-height: 14rem;
-    padding: 1.1rem;
-    border: 1px solid var(--color-border);
-    border-radius: 0 var(--radius-card) var(--radius-card) var(--radius-card);
-    box-shadow: var(--shadow);
-  }
-  /* Karteireiter wie im Zettelkasten */
-  .flash::before,
-  .deko::before {
-    content: 'LF4';
-    position: absolute;
-    left: -1px;
-    bottom: 100%;
-    padding: 0.1rem 0.8rem;
-    border: 1px solid var(--color-border);
-    border-bottom: 0;
-    border-radius: 8px 8px 0 0;
-    background: inherit;
-    color: var(--color-on-soft);
-    font: 600 0.7rem/1.5 var(--font-body);
-  }
-  .deko::before { content: ''; width: 4rem; height: 1.25rem; left: 1rem; }
-  small { color: var(--color-muted); font-weight: 600; letter-spacing: 0.08em; }
-  strong { font-family: var(--font-head); font-size: 1.05rem; line-height: 1.3; }
-  hr { width: 100%; border: 0; border-top: 1px dashed var(--color-border); }
-  p { margin: 0; text-align: center; color: var(--color-muted); }
-  .noten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; text-align: center; font-weight: 600; }
-  .noten span { padding: 0.4rem 0; border: 2px solid; border-radius: var(--radius-button); line-height: 1.25; }
-  .noten .bad { border-color: var(--color-bad); }
-  .noten .mid { border-color: var(--color-mid); }
-  .noten .good { border-color: var(--color-good); }
+  .bogen { border: 1px solid var(--color-ink); background: var(--color-surface); }
+  .kopf { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--color-ink); font-weight: 600; }
+  .feld { display: grid; gap: 0.4rem; padding: 1.5rem 1.25rem; border-bottom: 1px solid var(--color-border); }
+  small { font-size: 0.9rem; color: var(--color-muted); }
+  strong { font: 600 1.4rem/1.35 var(--font-head); }
+  .unten { display: grid; gap: 0.75rem; padding: 1.25rem; }
+  .unten > span { color: var(--color-muted); font-size: 0.9rem; }
+  .noten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; text-align: center; font-weight: 600; font-size: 0.95rem; }
+  .noten span { padding: 0.6rem 0; border: 1px solid var(--color-ink); border-bottom-width: 5px; }
+  .noten .bad { border-bottom-color: var(--color-bad); }
+  .noten .mid { border-bottom-color: var(--color-mid); }
+  .noten .good { border-bottom-color: var(--color-good); }
 </style>

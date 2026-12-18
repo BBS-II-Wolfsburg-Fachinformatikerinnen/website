@@ -37,7 +37,7 @@ import { demoKarten } from '../data/demo-karten.ts';
 <script>
   import { auswertung, type Bewertung } from '../lib/auswertung.ts';
 
-  type Karte = { lernfeld: string; frage: string; antwort: string };
+  type Karte = { thema: string; frage: string; antwort: string };
 
   const demo = document.querySelector<HTMLElement>('.demo')!;
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => demo.querySelector<T>(s)!;
@@ -66,8 +66,7 @@ import { demoKarten } from '../data/demo-karten.ts';
 
   function zeigen() {
     const k = stapel[index];
-    $('.stand').textContent = `Karte ${index + 1} von ${stapel.length}`;
-    flash.dataset.lf = k.lernfeld;
+    $('.stand').textContent = `Karte ${index + 1} von ${stapel.length} · ${k.thema}`;
     $('.frage').textContent = k.frage;
     $('.antwort').textContent = k.antwort;
     noten.forEach((n) => (n.disabled = true));
@@ -129,39 +128,25 @@ import { demoKarten } from '../data/demo-karten.ts';
 
 <style>
   .demo { max-width: 34rem; margin-inline: auto; }
-  .stand { margin-bottom: 2rem; color: var(--color-muted); font-weight: 600; font-size: 0.9rem; }
+  .stand { color: var(--color-muted); font-weight: 600; font-size: 0.9rem; }
   .flash {
     position: relative;
     display: block;
     width: 100%;
     padding: 0;
     border: 0;
-    border-radius: var(--radius-card);
     background: none;
     color: var(--color-ink);
     font: inherit;
     cursor: pointer;
     perspective: 1200px;
   }
-  /* Karteireiter mit dem Lernfeld */
-  .flash::before {
-    content: attr(data-lf);
-    position: absolute;
-    left: 1.5rem;
-    bottom: calc(100% - 1px);
-    padding: 0.2rem 1rem;
-    border: 1px solid var(--color-border);
-    border-bottom: 0;
-    border-radius: 8px 8px 0 0;
-    background: var(--color-surface);
-    color: var(--color-on-soft);
-    font: 600 0.8rem/1.5 var(--font-body);
-  }
-  .innen { display: grid; transform-style: preserve-3d; transition: transform 0.5s; }
+  .innen { display: grid; grid-template-columns: minmax(0, 1fr); hyphens: auto; transform-style: preserve-3d; transition: transform 0.5s; }
   .sofort .innen { transition: none; }
   .umgedreht .innen { transform: rotateY(180deg); }
   .seite {
     grid-area: 1 / 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -169,9 +154,7 @@ import { demoKarten } from '../data/demo-karten.ts';
     min-height: 17rem;
     padding: 1.75rem;
     background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow);
+    border: 1px solid var(--color-ink);
     backface-visibility: hidden;
   }
   .hinten { transform: rotateY(180deg); border-color: var(--color-primary); }
@@ -181,16 +164,16 @@ import { demoKarten } from '../data/demo-karten.ts';
   .noten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 1rem; }
   .noten button {
     min-height: 3.25rem;
-    border: 3px solid;
-    border-radius: var(--radius-button);
+    border: 1px solid var(--color-ink);
+    border-bottom-width: 6px;
     background: var(--color-surface);
     color: var(--color-ink);
     font: 600 0.95rem var(--font-body);
     cursor: pointer;
   }
-  .noten [data-note='bad'] { border-color: var(--color-bad); }
-  .noten [data-note='mid'] { border-color: var(--color-mid); }
-  .noten [data-note='good'] { border-color: var(--color-good); }
+  .noten [data-note='bad'] { border-bottom-color: var(--color-bad); }
+  .noten [data-note='mid'] { border-bottom-color: var(--color-mid); }
+  .noten [data-note='good'] { border-bottom-color: var(--color-good); }
   .noten button:disabled { opacity: 0.45; cursor: not-allowed; }
   .noten button:not(:disabled):hover { background: var(--color-primary-soft); }
   .knoepfe { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
