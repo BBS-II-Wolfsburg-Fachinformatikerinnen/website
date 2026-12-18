@@ -10,7 +10,7 @@ import { berufeText } from '../lib/berufe-text.ts';
         <span class="badge">In Entwicklung</span>
         <span class="badge">100 % kostenlos</span>
       </p>
-      <h1 id="hero-titel">Die IHK-Prüfung kommt. <em>Du bist vorbereitet.</em></h1>
+      <h1 id="hero-titel">Die <span class="ganz">IHK-Prüfung</span> kommt. <em>Du bist vorbereitet.</em></h1>
       <p class="unterzeile">
         Quizzle ist die Lern-App für Azubis: Karteikarten, Tests und IHK-Simulation für deine Lernfelder.
         Kostet nichts, außer ein paar Ausreden.
@@ -30,6 +30,7 @@ import { berufeText } from '../lib/berufe-text.ts';
   .spalten { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; align-items: center; }
   .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   em { display: block; font-style: normal; color: var(--color-primary); }
+  .ganz { white-space: nowrap; }
   .unterzeile { font-size: 1.15rem; color: var(--color-muted); max-width: 32rem; }
   .aktionen { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block: 1.75rem 1rem; }
   .hinweis { font-size: 0.9rem; color: var(--color-muted); }
