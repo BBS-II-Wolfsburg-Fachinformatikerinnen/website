@@ -9,39 +9,59 @@ const schritte = [
 ];
 ---
 <section id="so-funktionierts" class="abschnitt" aria-labelledby="ablauf-titel">
-  <div class="container">
+  <div class="container spalten">
+    <div>
     <h2 id="ablauf-titel">So funktioniert's</h2>
     <p>Von „Wo fange ich an?“ bis „Kann ich“ in sechs Schritten.</p>
-    <ol class="raster">
+    <p class="schleife">↻ Und nach jedem Test führt dich die App zurück zu den Karten deiner schwächsten Themen.</p>
+    </div>
+    <ol>
       {schritte.map(([titel, text]) => (
-        <li class="karte"><h3>{titel}</h3><p>{text}</p></li>
+        <li><h3>{titel}</h3><p>{text}</p></li>
       ))}
     </ol>
-    <p class="schleife">↻ Und nach jedem Test führt dich die App zurück zu den Karten deiner schwächsten Themen.</p>
   </div>
 </section>
 
 <style>
+  .spalten { display: grid; gap: 1rem 4rem; align-items: start; }
+  .spalten p { color: var(--color-muted); }
   ol { list-style: none; margin: 0; padding: 0; counter-reset: schritt; }
-  li { counter-increment: schritt; }
+  li { position: relative; counter-increment: schritt; padding: 0 0 1.5rem 3.5rem; }
   li::before {
     content: counter(schritt);
+    position: absolute;
+    left: 0;
+    top: 0;
     display: grid;
     place-items: center;
     width: 2.25rem;
     height: 2.25rem;
-    margin-bottom: 0.9rem;
+    border: 2px solid var(--color-primary);
     border-radius: 50%;
-    background: var(--color-primary);
-    color: var(--color-on-primary);
-    font: 700 1.1rem var(--font-head);
+    color: var(--color-primary);
+    font: 700 1.05rem var(--font-head);
   }
-  li p { margin: 0; color: var(--color-muted); }
-  .schleife {
-    margin: 1.5rem 0 0;
-    padding: 1rem 1.25rem;
-    border-radius: var(--radius-card);
-    background: var(--color-primary-soft);
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(1.125rem - 1px);
+    top: 2.25rem;
+    bottom: 0;
+    width: 2px;
+    background: var(--color-border);
+  }
+  li:last-child { padding-bottom: 0; }
+  h3 { padding-top: 0.35rem; margin-bottom: 0.25rem; }
+  li p { margin: 0; }
+  .spalten .schleife {
+    margin: 0;
+    padding-left: 1rem;
+    border-left: 4px solid var(--color-primary);
+    color: var(--color-ink);
     font-weight: 600;
+  }
+  @media (min-width: 52rem) {
+    .spalten { grid-template-columns: 1fr 1.2fr; }
   }
 </style>

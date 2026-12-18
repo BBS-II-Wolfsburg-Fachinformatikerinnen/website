@@ -57,7 +57,7 @@ a:hover { color: var(--color-primary-hover); }
 [id] { scroll-margin-top: 5rem; }
 
 .container { width: min(100% - 2.5rem, 1120px); margin-inline: auto; }
-.abschnitt { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.abschnitt { padding-block: clamp(2.5rem, 5vw, 4rem); }
 .abschnitt > .container > p:first-of-type { max-width: 40rem; color: var(--color-muted); margin-bottom: 2.5rem; }
 
 .button {
@@ -94,7 +94,6 @@ a:hover { color: var(--color-primary-hover); }
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow);
   padding: 1.5rem;
 }
 
