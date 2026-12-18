@@ -1,57 +1,26 @@
-# Umzug ins offizielle Repo
+# Website online schalten
 
-Ziel: `BBS-II-Wolfsburg-Fachinformatikerinnen/website` (öffentlich).
-Vorher mit `gh auth status` prüfen, dass der Account `Johnpfls` aktiv ist.
+Der Code liegt in `BBS-II-Wolfsburg-Fachinformatikerinnen/website`. Veröffentlicht wird noch nichts.
 
-## 1. Verlauf übertragen
+## GitHub Pages einschalten (braucht Admin auf dem Repo)
 
-```bash
-git remote add offiziell https://github.com/BBS-II-Wolfsburg-Fachinformatikerinnen/website.git
-git fetch offiziell
-```
+1. **Settings → Pages → Source: GitHub Actions**
+2. **Settings → Secrets and variables → Actions → Variables:** `PAGES_AKTIV` mit dem Wert `true` anlegen
+3. **Actions → Deploy → Run workflow**
 
-Ist das offizielle Repo noch leer:
+Die Seite liegt dann unter `https://bbs-ii-wolfsburg-fachinformatikerinnen.github.io/website/`.
+Sie ist für alle mit dem Link erreichbar, aber für Suchmaschinen gesperrt, solange
+`PUBLIC_INDEXABLE` nicht `true` ist.
 
-```bash
-git push offiziell main
-```
+Vorher sollten Impressum und Datenschutz ausgefüllt sein.
 
-Sonst über einen Pull Request:
-
-```bash
-git push offiziell main:feature/landingpage
-gh pr create --repo BBS-II-Wolfsburg-Fachinformatikerinnen/website --base main --head feature/landingpage --title "Landingpage" --body "Erste Version der Landingpage."
-```
-
-## 2. Pages einschalten
-
-1. Repo → **Settings → Pages → Source: GitHub Actions**.
-2. In `src/data/site.ts` bei `quellcodeUrl` die Adresse des offiziellen Repos eintragen, committen, pushen.
-3. Unter **Actions** prüfen, ob „Deploy“ durchläuft. Falls der erste Lauf vor Schritt 1 lief: „Re-run all jobs“.
-
-## 3. Rechte und Schutz
-
-Ziel: Nur `Johnpfls` gibt Änderungen frei. Dafür braucht es Admin auf dem Repo.
+## Schutz für `main` (braucht Admin)
 
 **Settings → Rules → Rulesets → New branch ruleset**, Ziel `main`:
 
 - Restrict deletions
 - Block force pushes
 - Require a pull request before merging, mit „Require review from Code Owners“ und 1 Freigabe
-- **Bypass list:** `Johnpfls` bzw. die Rolle „Repository admin“ (sonst lassen sich eigene PRs nicht mergen)
+- **Bypass list:** „Repository admin“ (sonst lassen sich eigene PRs nicht mergen)
 
-`.github/CODEOWNERS` trägt `@Johnpfls` bereits als Owner für alles ein.
-Code Owner brauchen Schreibrechte auf dem Repo.
-
-**Falls kein Admin-Recht da ist**, muss ein Org-Owner:
-
-1. im Repo `website` unter **Settings → Collaborators and teams** `Johnpfls` die Rolle **Admin** geben,
-2. der Klasse höchstens **Write** oder **Triage** geben,
-3. bei Bedarf unter **Org → Settings → Member privileges → Base permissions** prüfen, dass dort nicht mehr als „Write“ steht.
-
-Hinweis: Org-Owner und Admins können den Schutz trotzdem abschalten.
-
-## 4. Privates Repo abschließen
-
-Erst wenn die Seite aus dem offiziellen Repo läuft: privates Repo archivieren
-(**Settings → Archive this repository**) oder löschen.
+`.github/CODEOWNERS` legt fest, wer freigibt. Die Klasse bekommt höchstens **Write** oder **Triage**.

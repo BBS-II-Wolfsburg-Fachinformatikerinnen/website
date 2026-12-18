@@ -5,5 +5,5 @@ export const site = {
   // Kontaktadresse. Sobald hier etwas steht, erscheint sie im Footer und in der FAQ.
   kontaktEmail: '',
   // Link zum öffentlichen Repo. Erst nach dem Umzug eintragen.
-  quellcodeUrl: '',
+  quellcodeUrl: 'https://github.com/BBS-II-Wolfsburg-Fachinformatikerinnen/website',
 };

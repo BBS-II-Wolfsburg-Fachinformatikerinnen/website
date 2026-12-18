@@ -80,6 +80,7 @@ Zum Herzeigen lässt sich das private Repo kostenlos mit **Cloudflare Pages** ve
 - Variablen: `SITE_URL` (die `*.pages.dev`-Adresse), `PUBLIC_INDEXABLE=false`, `NODE_VERSION=26`
 
 **Nach dem Umzug ins offizielle Repo:** GitHub Pages über `.github/workflows/deploy.yml`.
+Solange die Repo-Variable `PAGES_AKTIV` nicht `true` ist, wird nur gebaut und getestet, nichts veröffentlicht.
 Für eine eigene Domain unter `/` reichen die Repo-Variablen `SITE_URL` und `BASE_PATH=/`.
 
 **Release auf eigenem Server:** Docker (Node baut, nginx liefert aus).

@@ -38,6 +38,8 @@ jobs:
           path: dist
 
   deploy:
+    # Erst wenn Pages eingeschaltet ist (Repo-Variable PAGES_AKTIV = true)
+    if: vars.PAGES_AKTIV == 'true'
     needs: build
     runs-on: ubuntu-latest
     environment:
