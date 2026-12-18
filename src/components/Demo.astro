@@ -1,0 +1,188 @@
+---
+import { demoKarten } from '../data/demo-karten.ts';
+---
+<section id="demo" class="abschnitt" aria-labelledby="demo-titel">
+  <div class="container">
+    <h2 id="demo-titel">Probier's aus</h2>
+    <p>{demoKarten.length} Karten, kein Login, nichts wird gespeichert. Nicht mal deine Ausreden.</p>
+    <noscript><p>Für die Karteikarten zum Umdrehen brauchst du JavaScript.</p></noscript>
+    <div class="demo" data-karten={JSON.stringify(demoKarten)} hidden>
+      <div class="runde">
+        <p class="stand"></p>
+        <button type="button" class="flash">
+          <span class="innen">
+            <span class="seite vorne"><small>Frage</small><strong class="frage"></strong><span class="tipp">Zum Umdrehen antippen oder Enter drücken</span></span>
+            <span class="seite hinten"><small>Antwort</small><span class="antwort"></span></span>
+          </span>
+        </button>
+        <div class="noten" role="group" aria-label="Wie gut wusstest du es?">
+          <button type="button" data-note="bad" disabled><span aria-hidden="true">✕</span> Schlecht</button>
+          <button type="button" data-note="mid" disabled><span aria-hidden="true">~</span> Mittel</button>
+          <button type="button" data-note="good" disabled><span aria-hidden="true">✓</span> Gut</button>
+        </div>
+      </div>
+      <div class="ende karte" hidden>
+        <h3 tabindex="-1">Runde geschafft</h3>
+        <p class="bilanz"></p>
+        <p class="knoepfe">
+          <button type="button" class="button schwache">Schwache Karten wiederholen</button>
+          <button type="button" class="button leise neu">Von vorne</button>
+        </p>
+      </div>
+      <p class="rueckmeldung" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { auswertung, type Bewertung } from '../lib/auswertung.ts';
+
+  type Karte = { lernfeld: string; frage: string; antwort: string };
+
+  const demo = document.querySelector<HTMLElement>('.demo')!;
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => demo.querySelector<T>(s)!;
+  const alle: Karte[] = JSON.parse(demo.dataset.karten!);
+  const flash = $<HTMLButtonElement>('.flash');
+  const noten = [...demo.querySelectorAll<HTMLButtonElement>('[data-note]')];
+  const sprueche: Record<Bewertung, string> = {
+    good: 'Stark. Die sitzt.',
+    mid: 'Fast. Die schauen wir uns nochmal an.',
+    bad: 'Ehrlich währt am längsten. Die kommt wieder.',
+  };
+
+  let stapel = alle;
+  let ergebnisse: Bewertung[] = [];
+  let index = 0;
+  let umgedreht = false;
+
+  function drehen(auf: boolean) {
+    umgedreht = auf;
+    flash.classList.toggle('umgedreht', auf);
+    // Screenreader sollen nur die sichtbare Seite hören
+    $('.vorne').setAttribute('aria-hidden', String(auf));
+    $('.hinten').setAttribute('aria-hidden', String(!auf));
+    if (auf) noten.forEach((n) => (n.disabled = false));
+  }
+
+  function zeigen() {
+    const k = stapel[index];
+    $('.stand').textContent = `Karte ${index + 1} von ${stapel.length} · ${k.lernfeld}`;
+    $('.frage').textContent = k.frage;
+    $('.antwort').textContent = k.antwort;
+    noten.forEach((n) => (n.disabled = true));
+    // Ohne Animation zurückdrehen, sonst blitzt die nächste Antwort auf
+    flash.classList.add('sofort');
+    drehen(false);
+    void flash.offsetWidth;
+    flash.classList.remove('sofort');
+  }
+
+  function start(karten: Karte[]) {
+    stapel = karten;
+    ergebnisse = [];
+    index = 0;
+    $('.runde').hidden = false;
+    $('.ende').hidden = true;
+    $('.rueckmeldung').textContent = '';
+    zeigen();
+  }
+
+  flash.addEventListener('click', () => {
+    drehen(!umgedreht);
+    $('.rueckmeldung').textContent = umgedreht ? `Antwort: ${stapel[index].antwort}` : '';
+    $('.rueckmeldung').classList.toggle('sr-only', umgedreht);
+  });
+
+  noten.forEach((knopf) =>
+    knopf.addEventListener('click', () => {
+      const note = knopf.dataset.note as Bewertung;
+      ergebnisse.push(note);
+      $('.rueckmeldung').classList.remove('sr-only');
+      $('.rueckmeldung').textContent = sprueche[note];
+      index++;
+      if (index < stapel.length) {
+        zeigen();
+        flash.focus({ preventScroll: true });
+        return;
+      }
+      $('.runde').hidden = true;
+      $('.ende').hidden = false;
+      $('.bilanz').textContent = auswertung(ergebnisse);
+      $('.schwache').hidden = ergebnisse.every((e) => e === 'good');
+      $('.ende h3').focus();
+    }),
+  );
+
+  $('.schwache').addEventListener('click', () => {
+    start(stapel.filter((_, i) => ergebnisse[i] !== 'good'));
+    flash.focus();
+  });
+  $('.neu').addEventListener('click', () => {
+    start(alle);
+    flash.focus();
+  });
+
+  demo.hidden = false;
+  start(alle);
+</script>
+
+<style>
+  .demo { max-width: 34rem; margin-inline: auto; }
+  .stand { color: var(--color-muted); font-weight: 600; font-size: 0.9rem; }
+  .flash {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-card);
+    background: none;
+    color: var(--color-ink);
+    font: inherit;
+    cursor: pointer;
+    perspective: 1200px;
+  }
+  .innen { display: grid; transform-style: preserve-3d; transition: transform 0.5s; }
+  .sofort .innen { transition: none; }
+  .umgedreht .innen { transform: rotateY(180deg); }
+  .seite {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 17rem;
+    padding: 1.75rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+    backface-visibility: hidden;
+  }
+  .hinten { transform: rotateY(180deg); border-color: var(--color-primary); }
+  small { color: var(--color-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+  strong { font: 600 1.3rem/1.35 var(--font-head); }
+  .tipp { color: var(--color-primary); font-size: 0.85rem; font-weight: 600; }
+  .noten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 1rem; }
+  .noten button {
+    min-height: 3.25rem;
+    border: 3px solid;
+    border-radius: var(--radius-button);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: 600 0.95rem var(--font-body);
+    cursor: pointer;
+  }
+  [data-note='bad'] { border-color: var(--color-bad); }
+  [data-note='mid'] { border-color: var(--color-mid); }
+  [data-note='good'] { border-color: var(--color-good); }
+  .noten button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .noten button:not(:disabled):hover { background: var(--color-primary-soft); }
+  .knoepfe { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
+  .rueckmeldung { min-height: 1.6em; margin-top: 1rem; text-align: center; font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) {
+    /* Ohne 3D einfach die Seite wechseln */
+    .umgedreht .innen, .hinten { transform: none; }
+    .hinten, .umgedreht .vorne { visibility: hidden; }
+    .umgedreht .hinten { visibility: visible; }
+  }
+</style>
