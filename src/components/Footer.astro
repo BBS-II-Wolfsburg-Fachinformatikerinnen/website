@@ -1,0 +1,23 @@
+---
+import { site } from '../data/site.ts';
+import { pfad } from '../lib/pfad.ts';
+---
+<footer>
+  <div class="container zeile">
+    <p>Ein Projekt der Klasse FIAN26 der BBS 2 Wolfsburg</p>
+    <nav aria-label="Rechtliches">
+      <a href={pfad('impressum/')}>Impressum</a>
+      <a href={pfad('datenschutz/')}>Datenschutz</a>
+      {site.kontaktEmail && <a href={`mailto:${site.kontaktEmail}`}>{site.kontaktEmail}</a>}
+      {site.quellcodeUrl && <a href={site.quellcodeUrl}>Quellcode auf GitHub</a>}
+    </nav>
+  </div>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--color-border); padding-block: 2rem; color: var(--color-muted); font-size: 0.9rem; }
+  .zeile { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; }
+  p { margin: 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  a { color: inherit; }
+</style>

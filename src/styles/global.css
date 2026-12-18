@@ -1,0 +1,107 @@
+:root {
+  --color-primary: #6e56cf;
+  --color-primary-hover: #5b45b8;
+  --color-primary-soft: #eeeafb;
+  --color-on-primary: #fff;
+  --color-on-soft: #5b45b8;
+  --color-ink: #1a1530;
+  --color-muted: #5e5a72;
+  --color-bg: #faf9ff;
+  --color-surface: #fff;
+  --color-border: #e4e1f0;
+  --color-bad: #e5484d;
+  --color-mid: #f5a524;
+  --color-good: #30a46c;
+  --radius-button: 12px;
+  --radius-card: 20px;
+  --shadow: 0 8px 30px rgb(26 21 48 / 0.08);
+  --font-head: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #13111c;
+    --color-surface: #1c1928;
+    --color-ink: #f2f0fa;
+    --color-muted: #a9a4bf;
+    --color-border: #2e2a3d;
+    --color-primary: #8e7be8;
+    --color-primary-hover: #a494ee;
+    --color-primary-soft: #2a2442;
+    /* Weiß auf dem helleren Lila hätte zu wenig Kontrast */
+    --color-on-primary: #13111c;
+    --color-on-soft: #c3b7f7;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 106.25%; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0 0 0.5em; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 1.4rem + 4vw, 3.8rem); font-weight: 700; }
+h2 { font-size: clamp(1.7rem, 1.3rem + 2vw, 2.6rem); font-weight: 700; }
+h3 { font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem); font-weight: 600; }
+p { margin: 0 0 1em; }
+a { color: var(--color-primary); text-underline-offset: 0.15em; }
+a:hover { color: var(--color-primary-hover); }
+:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+[id] { scroll-margin-top: 5rem; }
+
+.container { width: min(100% - 2.5rem, 1120px); margin-inline: auto; }
+.abschnitt { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.abschnitt > .container > p:first-of-type { max-width: 40rem; color: var(--color-muted); margin-bottom: 2.5rem; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-button);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: 600 0.95rem/1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); color: var(--color-on-primary); }
+.button.leise { background: transparent; color: var(--color-primary); }
+.button.leise:hover { background: var(--color-primary-soft); color: var(--color-on-soft); }
+.button[hidden] { display: none; }
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 99px;
+  background: var(--color-primary-soft);
+  color: var(--color-on-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.karte {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+.raster { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

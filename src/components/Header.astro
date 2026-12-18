@@ -1,0 +1,96 @@
+---
+import Icon from '../assets/icon.svg';
+import { pfad } from '../lib/pfad.ts';
+
+const links = [
+  ['funktionen', 'Funktionen'],
+  ['so-funktionierts', "So funktioniert's"],
+  ['pruefungen', 'Prüfungen'],
+  ['faq', 'FAQ'],
+];
+---
+<header>
+  <div class="container leiste">
+    <a class="logo" href={pfad()}>
+      <Icon width="30" height="30" aria-hidden="true" />
+      Quizzle
+    </a>
+    <nav class="breit" aria-label="Hauptmenü">
+      {links.map(([id, name]) => <a href={`${pfad()}#${id}`}>{name}</a>)}
+    </nav>
+    <a class="button cta" href={`${pfad()}#wann-kommt-die-app`}>Bald verfügbar</a>
+    <details class="menu">
+      <summary aria-label="Menü">☰</summary>
+      <nav aria-label="Hauptmenü">
+        {links.map(([id, name]) => <a href={`${pfad()}#${id}`}>{name}</a>)}
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.menu');
+  menu?.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a')) menu.open = false;
+  });
+  menu?.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .leiste { display: flex; align-items: center; gap: 0.75rem; min-height: 4rem; }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-right: auto;
+    color: var(--color-ink);
+    font: 700 1.35rem var(--font-head);
+    text-decoration: none;
+  }
+  .logo :global(rect) { fill: var(--color-primary); }
+  nav a { color: var(--color-ink); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+  nav a:hover { color: var(--color-primary); }
+  .breit { display: none; }
+  .cta { font-size: 0.85rem; padding: 0.45rem 0.8rem; min-height: 2.5rem; white-space: nowrap; }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-button);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .menu nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    padding: 0.5rem 1.25rem 1rem;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow);
+  }
+  .menu nav a { padding-block: 0.7rem; }
+  @media (max-width: 22rem) {
+    .leiste { gap: 0.4rem; }
+    .logo { font-size: 1.1rem; }
+    .logo :global(svg) { width: 24px; height: 24px; }
+    .cta { font-size: 0.75rem; padding-inline: 0.5rem; }
+  }
+  @media (min-width: 52rem) {
+    .breit { display: flex; gap: 1.75rem; margin-right: 1rem; }
+    .menu { display: none; }
+  }
+</style>
