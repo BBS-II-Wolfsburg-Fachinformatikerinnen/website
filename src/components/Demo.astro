@@ -66,7 +66,8 @@ import { demoKarten } from '../data/demo-karten.ts';
 
   function zeigen() {
     const k = stapel[index];
-    $('.stand').textContent = `Karte ${index + 1} von ${stapel.length} · ${k.lernfeld}`;
+    $('.stand').textContent = `Karte ${index + 1} von ${stapel.length}`;
+    flash.dataset.lf = k.lernfeld;
     $('.frage').textContent = k.frage;
     $('.antwort').textContent = k.antwort;
     noten.forEach((n) => (n.disabled = true));
@@ -128,8 +129,9 @@ import { demoKarten } from '../data/demo-karten.ts';
 
 <style>
   .demo { max-width: 34rem; margin-inline: auto; }
-  .stand { color: var(--color-muted); font-weight: 600; font-size: 0.9rem; }
+  .stand { margin-bottom: 2rem; color: var(--color-muted); font-weight: 600; font-size: 0.9rem; }
   .flash {
+    position: relative;
     display: block;
     width: 100%;
     padding: 0;
@@ -140,6 +142,20 @@ import { demoKarten } from '../data/demo-karten.ts';
     font: inherit;
     cursor: pointer;
     perspective: 1200px;
+  }
+  /* Karteireiter mit dem Lernfeld */
+  .flash::before {
+    content: attr(data-lf);
+    position: absolute;
+    left: 1.5rem;
+    bottom: calc(100% - 1px);
+    padding: 0.2rem 1rem;
+    border: 1px solid var(--color-border);
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    background: var(--color-surface);
+    color: var(--color-on-soft);
+    font: 600 0.8rem/1.5 var(--font-body);
   }
   .innen { display: grid; transform-style: preserve-3d; transition: transform 0.5s; }
   .sofort .innen { transition: none; }
@@ -172,9 +188,9 @@ import { demoKarten } from '../data/demo-karten.ts';
     font: 600 0.95rem var(--font-body);
     cursor: pointer;
   }
-  [data-note='bad'] { border-color: var(--color-bad); }
-  [data-note='mid'] { border-color: var(--color-mid); }
-  [data-note='good'] { border-color: var(--color-good); }
+  .noten [data-note='bad'] { border-color: var(--color-bad); }
+  .noten [data-note='mid'] { border-color: var(--color-mid); }
+  .noten [data-note='good'] { border-color: var(--color-good); }
   .noten button:disabled { opacity: 0.45; cursor: not-allowed; }
   .noten button:not(:disabled):hover { background: var(--color-primary-soft); }
   .knoepfe { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
