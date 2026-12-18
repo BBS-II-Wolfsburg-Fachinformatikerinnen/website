@@ -10,7 +10,9 @@ Fakten auf der Seite müssen dazu passen: Geplantes heißt auch auf der Seite �
 ## Stack
 
 Astro (statisch), normales CSS, etwas Vanilla-JavaScript. Schriften liegen lokal.
-Keine Cookies, kein Tracking, keine externen Anfragen.
+Keine Cookies, kein Tracking, keine externen Anfragen. Nur wenn jemand oben selbst zwischen hell und
+dunkel umschaltet, merkt sich der Browser das lokal (`localStorage`, Schlüssel `theme`). Das gehört in die
+Datenschutzerklärung.
 
 ## Loslegen
 

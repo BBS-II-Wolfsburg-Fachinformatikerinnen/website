@@ -1,36 +1,24 @@
 :root {
-  --color-primary: #14397d;
-  --color-primary-hover: #0d2a61;
-  --color-primary-soft: #eef1f6;
-  --color-on-primary: #fff;
-  --color-on-soft: #14397d;
-  --color-ink: #111418;
-  --color-muted: #4a515c;
-  --color-bg: #fff;
-  --color-surface: #fff;
-  --color-border: #c9cdd3;
+  --color-primary: light-dark(#14397d, #8fb0f0);
+  --color-primary-hover: light-dark(#0d2a61, #b5cbf5);
+  --color-primary-soft: light-dark(#eef1f6, #1d2430);
+  --color-on-primary: light-dark(#fff, #101215);
+  --color-on-soft: light-dark(#14397d, #b5cbf5);
+  --color-ink: light-dark(#111418, #eceef1);
+  --color-muted: light-dark(#4a515c, #a7adb7);
+  --color-bg: light-dark(#fff, #101215);
+  --color-surface: light-dark(#fff, #16191e);
+  --color-border: light-dark(#c9cdd3, #343a44);
   --color-bad: #c93c41;
   --color-mid: #d9901a;
   --color-good: #2b8a5c;
   --font-head: 'Source Serif 4', Georgia, serif;
   --font-body: 'Source Sans 3', system-ui, sans-serif;
+  /* Folgt dem Gerät, bis oben jemand selbst umschaltet */
   color-scheme: light dark;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-primary: #8fb0f0;
-    --color-primary-hover: #b5cbf5;
-    --color-primary-soft: #1d2430;
-    --color-on-primary: #101215;
-    --color-on-soft: #b5cbf5;
-    --color-ink: #eceef1;
-    --color-muted: #a7adb7;
-    --color-bg: #101215;
-    --color-surface: #16191e;
-    --color-border: #343a44;
-  }
-}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: 112.5%; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }

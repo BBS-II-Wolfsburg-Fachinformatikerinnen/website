@@ -18,6 +18,10 @@ const links = [
     <nav class="breit" aria-label="Hauptmenü">
       {links.map(([id, name]) => <a href={`${pfad()}#${id}`}>{name}</a>)}
     </nav>
+    <button type="button" class="thema" hidden>
+      <svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z" /></svg>
+      <svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400" /></svg>
+    </button>
     <a class="button cta" href={`${pfad()}#wann-kommt-die-app`}>Bald verfügbar</a>
     <details class="menu">
       <summary aria-label="Menü">☰</summary>
@@ -29,6 +33,35 @@ const links = [
 </header>
 
 <script>
+  const knopf = document.querySelector<HTMLButtonElement>('.thema')!;
+  const geraet = matchMedia('(prefers-color-scheme: dark)');
+  const wurzel = document.documentElement;
+  const systemwahl = () => (geraet.matches ? 'dark' : 'light');
+
+  function beschriften() {
+    const jetzt = wurzel.dataset.theme ?? systemwahl();
+    knopf.dataset.jetzt = jetzt;
+    const text = jetzt === 'dark' ? 'Zum hellen Design wechseln' : 'Zum dunklen Design wechseln';
+    knopf.setAttribute('aria-label', text);
+    knopf.title = text;
+  }
+
+  knopf.addEventListener('click', () => {
+    const neu = knopf.dataset.jetzt === 'dark' ? 'light' : 'dark';
+    // Entspricht die Wahl dem Gerät, wird wieder automatisch gefolgt
+    const automatisch = neu === systemwahl();
+    if (automatisch) delete wurzel.dataset.theme;
+    else wurzel.dataset.theme = neu;
+    try {
+      if (automatisch) localStorage.removeItem('theme');
+      else localStorage.setItem('theme', neu);
+    } catch {}
+    beschriften();
+  });
+  geraet.addEventListener('change', beschriften);
+  beschriften();
+  knopf.hidden = false;
+
   const menu = document.querySelector<HTMLDetailsElement>('.menu');
   menu?.addEventListener('click', (e) => {
     if ((e.target as Element).closest('a')) menu.open = false;
@@ -63,6 +96,21 @@ const links = [
   nav a:hover { color: var(--color-primary); }
   .breit { display: none; }
   .cta { font-size: 0.85rem; padding: 0.45rem 0.8rem; min-height: 2.5rem; white-space: nowrap; }
+  .thema {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    background: none;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .thema[hidden] { display: none; }
+  .thema svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.75; }
+  .thema[data-jetzt='light'] .sonne,
+  .thema[data-jetzt='dark'] .mond { display: none; }
   summary {
     cursor: pointer;
     list-style: none;
@@ -81,11 +129,15 @@ const links = [
     border-bottom: 1px solid var(--color-border);
   }
   .menu nav a { padding-block: 0.7rem; }
-  @media (max-width: 22rem) {
+  @media (max-width: 30rem) {
     .leiste { gap: 0.4rem; }
     .logo { font-size: 1.1rem; }
     .logo :global(svg) { width: 24px; height: 24px; }
     .cta { font-size: 0.75rem; padding-inline: 0.5rem; }
+    .thema { width: 2.25rem; }
+  }
+  @media (max-width: 22rem) {
+    .logo :global(svg) { display: none; }
   }
   @media (min-width: 52rem) {
     .breit { display: flex; gap: 1.75rem; margin-right: 1rem; }
