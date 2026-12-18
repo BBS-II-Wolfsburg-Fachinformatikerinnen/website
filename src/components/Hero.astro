@@ -1,0 +1,39 @@
+---
+import HandyMockup from './HandyMockup.astro';
+import { berufe } from '../data/berufe.ts';
+import { berufeText } from '../lib/berufe-text.ts';
+---
+<section class="abschnitt hero" aria-labelledby="hero-titel">
+  <div class="container spalten">
+    <div>
+      <p class="badges">
+        <span class="badge">In Entwicklung</span>
+        <span class="badge">100 % kostenlos</span>
+      </p>
+      <h1 id="hero-titel">Die IHK-Prüfung kommt. <em>Du bist vorbereitet.</em></h1>
+      <p class="unterzeile">
+        Quizzle ist die Lern-App für Azubis: Karteikarten, Tests und IHK-Simulation für deine Lernfelder.
+        Kostet nichts, außer ein paar Ausreden.
+      </p>
+      <p class="aktionen">
+        <a class="button" href="#wann-kommt-die-app">Bald verfügbar</a>
+        <a class="button leise" href="#demo">Probier's aus</a>
+      </p>
+      <p class="hinweis">Zum Start für {berufeText(berufe)}, weitere Berufe folgen.</p>
+    </div>
+    <HandyMockup />
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: clamp(2rem, 5vw, 4.5rem); overflow: hidden; }
+  .spalten { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; align-items: center; }
+  .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  em { display: block; font-style: normal; color: var(--color-primary); }
+  .unterzeile { font-size: 1.15rem; color: var(--color-muted); max-width: 32rem; }
+  .aktionen { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block: 1.75rem 1rem; }
+  .hinweis { font-size: 0.9rem; color: var(--color-muted); }
+  @media (min-width: 52rem) {
+    .spalten { grid-template-columns: 1.2fr 1fr; }
+  }
+</style>
