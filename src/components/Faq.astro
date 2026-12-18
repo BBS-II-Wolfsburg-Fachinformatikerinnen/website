@@ -1,0 +1,53 @@
+---
+import { faq } from '../data/faq.ts';
+---
+<section id="faq" class="abschnitt" aria-labelledby="faq-titel">
+  <div class="container schmal">
+    <h2 id="faq-titel">Fragen? Antworten.</h2>
+    {faq.map((f) => (
+      <details id={f.id}>
+        <summary>{f.frage}</summary>
+        <p>{f.antwort}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<script>
+  // Wer per Link auf eine Frage springt, soll die Antwort direkt sehen.
+  function oeffnen(hash: string) {
+    const ziel = hash && document.getElementById(hash.slice(1));
+    if (ziel instanceof HTMLDetailsElement) ziel.open = true;
+  }
+  addEventListener('hashchange', () => oeffnen(location.hash));
+  // Auch wenn der Hash schon in der Adresse steht
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
+    if (link) oeffnen(link.hash);
+  });
+  oeffnen(location.hash);
+</script>
+
+<style>
+  .schmal { max-width: 48rem; }
+  details {
+    margin-bottom: 0.75rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-card);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--color-primary); font-size: 1.3rem; line-height: 1.2; }
+  details[open] summary::after { content: '−'; }
+  p { margin: 0; padding: 0 1.25rem 1.1rem; color: var(--color-muted); }
+</style>

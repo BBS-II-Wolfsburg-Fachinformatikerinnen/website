@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Problem from '../components/Problem.astro';
+import Funktionen from '../components/Funktionen.astro';
+import Demo from '../components/Demo.astro';
+import Ablauf from '../components/Ablauf.astro';
+import Pruefungen from '../components/Pruefungen.astro';
+import Inhalte from '../components/Inhalte.astro';
+import Download from '../components/Download.astro';
+import Faq from '../components/Faq.astro';
+import { faq } from '../data/faq.ts';
+
+const daten = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Quizzle',
+    description: 'Lern-App für Azubis mit Karteikarten, Tests und IHK-Simulation. In Entwicklung.',
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Android, iOS',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.frage,
+      acceptedAnswer: { '@type': 'Answer', text: f.antwort },
+    })),
+  },
+];
+---
+<Layout>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(daten).replace(/</g, '\\u003c')} />
+  <Hero />
+  <Problem />
+  <Funktionen />
+  <Demo />
+  <Ablauf />
+  <Pruefungen />
+  <Inhalte />
+  <Download />
+  <Faq />
+</Layout>
